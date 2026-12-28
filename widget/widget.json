@@ -1,0 +1,16 @@
+{
+ "name": "Fish Tank Water",
+ "prompt": "A water tracking widget: the more I drink, the bigger the fish and its tank. Fill the glass, then Add. A chart of the last 7 days. At my daily goal it turns into an aquarium. It starts again with an empty bag at midnight.",
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "it starts again with an empty bag at midnight",
+   "every": 1440
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fish tank builder</title>
+<meta name="claude:search" content="A designer for a water tracking widget on the iPhone Home Screen. Choose a name, a daily goal, colours and an animal for each of 10 fish tanks, and try the widget live beside the choices. It ends with a message to paste into Claude, which makes the widget. Playful and colourful; also a water tracker maker, fish tank customiser, widget creator.">
+<meta name="description" content="Design your own fish tank water widget for the iPhone Home Screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Build your own fish tank</h1>
+    <p>A water tracker for your iPhone Home Screen. The more you drink, the bigger the fish and its tank get.</p>
+  </header>
+
+  <section class="stage" aria-label="Live preview">
+    <svg class="water" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C70 0 130 0 200 14S330 28 400 14S530 0 600 14S730 28 800 14V1000H0Z"/></svg>
+    <div class="stagebar">
+      <div class="sizes" role="group" aria-label="Widget size">
+        <button type="button" data-size="small">Small</button><button type="button" data-size="medium">Wide</button><button type="button" data-size="large">Large</button>
+      </div>
+      <button type="button" class="quiet" id="empty">Empty it</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Try it: tap Add on the widget.</p>
+    <div class="fit"><div class="phone">
+      <div class="status" aria-hidden="true"><span id="clock"></span><i></i></div>
+      <div id="widget"></div>
+      <div class="apps" aria-hidden="true"></div>
+    </div></div>
+  </section>
+
+  <form id="form" autocomplete="off">
+    <section>
+      <h2>You</h2>
+      <div class="pair">
+        <label class="field">Name on the widget<input id="name" type="text" maxlength="12" placeholder="For example, Sam"></label>
+        <label class="field"><span>Daily goal <output id="goalText" for="goal"></output></span><input id="goal" type="range" min="1500" max="4000" step="250"></label>
+      </div>
+      <p class="note">Your goal is where the last tank, the big aquarium, starts. The other 9 tanks move along with it.</p>
+    </section>
+
+    <section>
+      <h2>Colours</h2>
+      <div class="themes" id="themes" role="group" aria-label="Ready-made colours"></div>
+      <div class="colors" id="colors" role="group" aria-label="Your own colours"></div>
+      <p class="note" id="warn" role="status"></p>
+    </section>
+
+    <section>
+      <div class="head"><h2>Fish</h2><div><button type="button" class="quiet" id="mix">Surprise me</button><button type="button" class="quiet" id="first">Original fish</button></div></div>
+      <div class="tanks" id="tanks" role="group" aria-label="Tanks"></div>
+      <div class="picker">
+        <h3 id="who"></h3>
+        <div class="animals" id="animals" role="group" aria-labelledby="who"></div>
+        <div class="turns" id="turns" role="group" aria-label="Colour of this animal"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Google Sheets</h2>
+      <label class="switch"><input id="sheet" type="checkbox"><i aria-hidden="true"></i><span>Add a button that saves each day to my own Google Sheet</span></label>
+      <p class="note" id="sheetNote">Without it, the days are only kept on your phone.</p>
+    </section>
+  </form>
+
+  <section class="get">
+    <h2>Put it on your iPhone</h2>
+    <ol>
+      <li>Copy this message. Your design is in it.</li>
+      <li>Paste it into a new chat with Claude and send it.</li>
+      <li>Open that chat in the Claude app on your iPhone, tap the widget and add it to your Home Screen.</li>
+    </ol>
+    <label class="field" for="message">Message for Claude</label>
+    <textarea id="message" readonly rows="9" spellcheck="false"></textarea>
+    <div class="actions"><button type="button" class="main" id="copy">Copy message</button><button type="button" class="quiet" id="link" hidden>Copy link to this design</button><button type="button" class="quiet" id="picture" hidden>Download picture</button></div>
+    <p class="note">You need an iPhone with iOS 26.4 or later and a paid Claude plan (Pro, Max or Ultra). The widget runs in the Claude app and is private to you.</p>
+  </section>
+</main>
+<footer>
+  <p>Your choices stay in this browser. The preview runs the same code as the widget, with example numbers for the earlier days.</p>
+  <p><a id="repo" href="https://github.com/justinezyp/fish-tank-builder">Code on GitHub</a> · <a href="https://github.com/justinezyp/fish-tank-water-widget">The first fish tank widget</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
